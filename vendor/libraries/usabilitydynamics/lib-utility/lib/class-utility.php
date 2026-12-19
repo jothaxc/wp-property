@@ -2389,7 +2389,7 @@ namespace UsabilityDynamics {
        * @author odokienko@UD
        */
       static public function cleanup_extra_whitespace( $content ) {
-        $content = preg_replace_callback( '~<(?:table|ul|ol )[^>]*>.*?<\/( ?:table|ul|ol )>~ims', function ( $matches ) { return preg_replace( '~>[\s]+<((?:t[rdh]|li|\/tr|/table|/ul ))~ims', '><$1', $matches[0] ); } ), $content );
+        $content = preg_replace_callback( '~<(?:table|ul|ol)[^>]*>.*?<\/(?:table|ul|ol)>~ims', function ( $matches ) { return preg_replace( '~>[\s]+<((?:t[rdh]|li|\/tr|\/table|\/ul))~ims', '><$1', $matches[0] ); }, $content );
 
         return $content;
       }
